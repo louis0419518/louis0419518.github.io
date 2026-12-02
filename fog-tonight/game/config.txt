@@ -1,0 +1,8 @@
+Game_name:Fog Tonight;
+Game_key:0f87dstRg;
+Title_img:ch4-split-screen.webp;
+Title_bgm:s_Title.mp3;
+Game_Logo:WebGalEnter.webp;
+Enable_Appreciation:true;
+Enable_Continue:true;
+Enable_flowchart:true;

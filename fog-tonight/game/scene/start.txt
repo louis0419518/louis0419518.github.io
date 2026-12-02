@@ -1,0 +1,7 @@
+; Fog Tonight — WebGAL draft (script v0.4)
+; Narrator: Dousha the black cat (Beijing name; called Anko in Tokyo).
+setVar:stay_bias=0;
+setVar:chosen_item=poster;
+setVar:final_city=beijing;
+intro:Fog Tonight|Two basements. One cat. Three taps.;
+changeScene:ch1.txt;
