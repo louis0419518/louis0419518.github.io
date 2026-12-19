@@ -149,6 +149,55 @@ footer .f-brand{color:var(--cream);letter-spacing:.3em;text-transform:uppercase;
 @media(max-width:560px){.index-grid,.grid{grid-template-columns:1fr}.hero h1{font-size:58px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none;filter:none}}
 
+
+/* ---------- polish: grain, labels, rules ---------- */
+::selection{background:var(--red);color:var(--cream)}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--paper)}::-webkit-scrollbar-thumb{background:#b6a888;border:2px solid var(--paper);border-radius:6px}
+body::after{content:"";position:fixed;inset:0;z-index:55;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+.nav-links a{position:relative}
+.nav-links a::after{content:"";position:absolute;left:2px;right:100%;bottom:0;height:1px;background:currentColor;transition:right .45s cubic-bezier(.22,.61,.21,1)}
+.nav-links a:hover::after,.nav-links a.on::after{right:2px}
+.sec-head{position:relative}
+.sec-head::after{content:"";display:block;margin-top:44px;height:5px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dark .sec-head::after{border-color:rgba(243,238,227,.22)}
+.sec-intro::first-letter{font-size:1.55em;line-height:1;color:var(--red)}
+.thumb{position:relative}
+.thumb::after{content:"";position:absolute;inset:10px;border:1px solid rgba(243,238,227,0);transition:border-color .6s,inset .6s cubic-bezier(.22,.61,.21,1);pointer-events:none}
+.card:hover .thumb::after,.index-card:hover .thumb::after{border-color:rgba(243,238,227,.55);inset:14px}
+.ct,.ic-t{position:relative;border-top:1px solid rgba(25,21,18,.14)}
+.dark .ct{border-top-color:rgba(243,238,227,.16)}
+.ct::after,.ic-t::after{content:"史";position:absolute;top:18px;right:20px;width:24px;height:24px;display:flex;align-items:center;justify-content:center;background:var(--red);color:#f7ead9;font-size:13px;opacity:.88;transform:rotate(-3deg)}
+.ct-title{padding-right:36px}
+.ct-open{transition:letter-spacing .4s,color .4s}
+.card:hover .ct-open{letter-spacing:.42em;color:var(--red)}
+.hero-shade::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 45% at 50% 38%,rgba(255,205,140,.14),transparent 70%);animation:heroGlow 7s ease-in-out infinite alternate}
+@keyframes heroGlow{from{opacity:.45}to{opacity:1}}
+.hero h1{text-shadow:0 6px 44px rgba(0,0,0,.45)}
+.stat b{font-variant-numeric:tabular-nums}
+.tl-main,.call-main{transition:background .45s,padding-left .45s cubic-bezier(.22,.61,.21,1)}
+.tl-main:hover,.call-main:hover{padding-left:16px}
+.lb-credit::before{content:"";display:block;width:34px;height:1px;background:#e8b4a6;margin-bottom:16px}
+.lb.closing{animation:lbOut .38s ease both}
+@keyframes lbOut{to{opacity:0}}
+.lb.closing .lb-imgwrap img{animation:imgOut .38s ease both}
+@keyframes imgOut{to{opacity:0;transform:scale(.97);filter:blur(8px)}}
+/* ---------- view transition: door-echo veil ---------- */
+.veil{position:fixed;inset:0;z-index:150;pointer-events:none;visibility:hidden}
+.veil.on{visibility:visible;pointer-events:auto}
+.veil .vp{position:absolute;top:0;bottom:0;width:50.5%;background:linear-gradient(90deg,#1c1108,#2b1a0e);transform:scaleX(0);will-change:transform}
+.veil .vp.l{left:0;transform-origin:left center;border-right:1px solid rgba(201,168,106,.4)}
+.veil .vp.r{right:0;transform-origin:right center;background:linear-gradient(-90deg,#1c1108,#2b1a0e);border-left:1px solid rgba(201,168,106,.4)}
+.veil.closing .vp{transition:transform .38s cubic-bezier(.55,0,.25,1);transform:scaleX(1)}
+.veil.opening .vp{transition:transform .58s cubic-bezier(.22,.61,.21,1);transform:scaleX(0)}
+.veil.opening .vp.l{transform-origin:left center}
+.veil.opening .vp.r{transform-origin:right center}
+.veil .vlabel{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;color:#e8dcc0;opacity:0;transition:opacity .3s;z-index:2}
+.veil .vlabel .zh{font-size:clamp(22px,4vw,34px);letter-spacing:.5em;text-indent:.5em}
+.veil .vlabel .en{margin-top:10px;font-size:10px;letter-spacing:.42em;text-indent:.42em;text-transform:uppercase;color:rgba(232,220,192,.7)}
+.veil.closing .vlabel{opacity:1;transition-delay:.18s}
+.veil.opening .vlabel{opacity:0}
+@media(prefers-reduced-motion:reduce){.veil{display:none!important}body::after{display:none}}
+
 /* ---------- double doors (restored from v6) ---------- */
 .doors{position:fixed;inset:0;z-index:200;perspective:1500px;visibility:hidden;pointer-events:none}
 .doors.open{visibility:visible;pointer-events:auto;cursor:pointer}
@@ -175,6 +224,7 @@ footer .f-brand{color:var(--cream);letter-spacing:.3em;text-transform:uppercase;
 @media(max-width:640px){.door .ring{width:40px;height:40px;border-width:4px}.door.left .ring{right:16px}.door.right .ring{left:16px}}
 </style></head><body>
 <div class="doors" id="doors" aria-hidden="true"><div class="door left"><span class="ring"></span></div><div class="door right"><span class="ring"></span></div><div class="seam"></div><div class="plaque"><div class="zh">史家胡同</div><div class="en">Shijia Hutong Museum</div></div></div>
+<div class="veil" id="veil" aria-hidden="true"><div class="vp l"></div><div class="vp r"></div><div class="vlabel"><div class="zh" id="veilZh"></div><div class="en" id="veilEn"></div></div></div>
 <nav class="nav" aria-label="Museum sections"><a class="brand" href="#home">Shijia Hutong <span><b>史家胡同</b></span></a>
 <div class="nav-links"><a href="#place" data-nav="place">Place</a><a href="#timeline" data-nav="timeline">Timeline</a><a href="#neighbourhood" data-nav="neighbourhood">Neighbourhood</a><a href="#voices" data-nav="voices">Voices</a><a href="#objects" data-nav="objects">Objects</a><a href="#folk" data-nav="folk">Folk Stories</a><a href="#calls" data-nav="calls">Street Cries</a><a href="#street" data-nav="street">Today</a><a href="#visit" data-nav="visit">Visit</a></div></nav>
 <main>
@@ -258,12 +308,33 @@ footer .f-brand{color:var(--cream);letter-spacing:.3em;text-transform:uppercase;
 <script>(function(){
 var views={};document.querySelectorAll('.view').forEach(function(v){views[v.dataset.view]=v});
 var navLinks=document.querySelectorAll('[data-nav]');
-function route(){
- var name=(location.hash||'#home').slice(1);if(!views[name])name='home';
+var veil=document.getElementById('veil'),veilZh=document.getElementById('veilZh'),veilEn=document.getElementById('veilEn');
+var veilLabels={home:['史家胡同','Shijia Hutong'],place:['地点','The Place'],timeline:['时间轴','Timeline'],neighbourhood:['街坊','The Neighbourhood'],voices:['声音','Voices'],objects:['捐赠品','Donated Objects'],folk:['民俗故事','Folk Stories'],calls:['叫卖声','The Street Cries'],street:['今日的街','The Street, Today'],visit:['参观','Visit']};
+var currentView=null,veilBusy=false,veilTimers=[];
+function applyRoute(name){
  Object.keys(views).forEach(function(k){views[k].classList.toggle('active',k===name)});
  navLinks.forEach(function(a){a.classList.toggle('on',a.dataset.nav===name)});
  window.scrollTo(0,0);requestAnimationFrame(observeReveals);
  document.title=(name==='home'?'Shijia Hutong Museum — An Online Museum':name.charAt(0).toUpperCase()+name.slice(1)+' — Shijia Hutong Museum');
+ currentView=name;
+}
+function route(){
+ var name=(location.hash||'#home').slice(1);if(!views[name])name='home';
+ var reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!veil||reduceMotion||currentView===null||name===currentView){applyRoute(name);return}
+ veilTimers.forEach(clearTimeout);veilTimers=[];
+ var lab=veilLabels[name]||['史家胡同',name];
+ veilZh.textContent=lab[0];veilEn.textContent=lab[1];
+ veil.classList.remove('opening');veil.classList.add('on');
+ void veil.offsetWidth;
+ veil.classList.add('closing');veilBusy=true;
+ veilTimers.push(setTimeout(function(){
+   applyRoute(name);
+   veil.classList.remove('closing');veil.classList.add('opening');
+ },400));
+ veilTimers.push(setTimeout(function(){
+   veil.classList.remove('on','opening');veilBusy=false;
+ },1020));
 }
 window.addEventListener('hashchange',route);
 var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'}):null;
@@ -301,7 +372,13 @@ function openCard(i){
  lbImg.style.animation='none';void lbImg.offsetWidth;lbImg.style.animation='';
  if(!lb.classList.contains('open')){lastFocus=document.activeElement;lb.classList.add('open');document.body.style.overflow='hidden';document.getElementById('lbClose').focus()}
 }
-function closeLb(){lb.classList.remove('open');document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
+function closeLb(){
+ if(!lb.classList.contains('open')||lb.classList.contains('closing'))return;
+ var reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduceMotion){lb.classList.remove('open');document.body.style.overflow='';if(lastFocus)lastFocus.focus();return}
+ lb.classList.add('closing');
+ setTimeout(function(){lb.classList.remove('open','closing');document.body.style.overflow='';if(lastFocus)lastFocus.focus()},380);
+}
 cards.forEach(function(c,i){c.addEventListener('click',function(){openCard(i)})});
 document.getElementById('lbClose').addEventListener('click',closeLb);
 document.getElementById('lbPrev').addEventListener('click',function(){openCard(cur-1)});
