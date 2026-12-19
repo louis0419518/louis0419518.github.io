@@ -199,8 +199,7 @@ body::after{content:"";position:fixed;inset:0;z-index:55;pointer-events:none;opa
 @media(prefers-reduced-motion:reduce){.veil{display:none!important}body::after{display:none}}
 
 /* ---------- double doors (restored from v6) ---------- */
-.doors{position:fixed;inset:0;z-index:200;perspective:1500px;visibility:visible;pointer-events:auto;cursor:pointer;background:#17100a;animation:doorsDone .01s linear 3.25s forwards}
-@keyframes doorsDone{to{visibility:hidden;pointer-events:none}}
+.doors{position:fixed;inset:0;z-index:200;perspective:1500px;visibility:visible;pointer-events:auto;cursor:pointer;touch-action:none}
 .door{position:absolute;top:0;bottom:0;width:50.5%;overflow:hidden;background:linear-gradient(90deg,#241407,#33200f 55%,#2b1a0e);box-shadow:inset 0 0 0 1px rgba(0,0,0,.5);backface-visibility:hidden;will-change:transform}
 .door.right{background:linear-gradient(-90deg,#241407,#33200f 55%,#2b1a0e)}
 .door::before{content:"";position:absolute;inset:7% 9% 12% 9%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpath d='M0 26L26 0M0 0L26 26' stroke='%23140802' stroke-opacity='.55' stroke-width='2'/%3E%3C/svg%3E");background-size:26px 26px;border:3px solid rgba(201,168,106,.35);outline:1px solid rgba(0,0,0,.5)}
@@ -211,22 +210,28 @@ body::after{content:"";position:fixed;inset:0;z-index:55;pointer-events:none;opa
 .door.right{right:0;transform-origin:right center;border-left:2px solid #2a1508}
 .door.right .ring{left:26px}
 .doors .seam{position:absolute;top:0;bottom:0;left:50%;width:2px;transform:translateX(-50%);background:linear-gradient(rgba(255,214,150,0),rgba(255,214,150,.55),rgba(255,214,150,0));opacity:0;transition:opacity .5s}
-.doors .seam{animation:seamIn .5s ease .9s forwards}
-@keyframes seamIn{to{opacity:1}}
+.doors .seam{opacity:.35}
+.doors.opening .seam{opacity:1}
 .doors .plaque{position:absolute;top:16%;left:50%;transform:translateX(-50%);text-align:center;color:#e8dcc0;z-index:2;transition:opacity .45s,transform .45s;pointer-events:none}
 .doors .plaque .zh{font-size:clamp(26px,5vw,44px);letter-spacing:.5em;text-indent:.5em}
 .doors .plaque .en{margin-top:12px;font-size:10px;letter-spacing:.44em;text-indent:.44em;text-transform:uppercase;color:rgba(232,220,192,.72)}
-.doors .plaque{animation:plaqueOut .45s ease .9s forwards}
-@keyframes plaqueOut{to{opacity:0;transform:translateX(-50%) translateY(-14px)}}
-.doors .door.left{animation:openL 2.2s cubic-bezier(.55,0,.25,1) .9s forwards}
-.doors .door.right{animation:openR 2.2s cubic-bezier(.55,0,.25,1) .9s forwards}
+.doors.opening .plaque{opacity:0;transform:translateX(-50%) translateY(-14px)}
+.doors.opening .door.left{animation:openL 2.2s cubic-bezier(.55,0,.25,1) forwards}
+.doors.opening .door.right{animation:openR 2.2s cubic-bezier(.55,0,.25,1) forwards}
 @keyframes openL{0%{transform:rotateY(0) translateX(0)}100%{transform:rotateY(-104deg) translateX(-6%)}}
 @keyframes openR{0%{transform:rotateY(0) translateX(0)}100%{transform:rotateY(104deg) translateX(6%)}}
 .doors.done{visibility:hidden;pointer-events:none}
-@media(prefers-reduced-motion:reduce){.doors{display:none!important}}
+@media(prefers-reduced-motion:reduce){.doors{transition:opacity .45s ease!important}.doors.opening{opacity:0}.doors .door{animation:none!important}}
+.doors .enter{position:absolute;left:50%;bottom:17%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:9px;padding:18px 42px 16px;background:rgba(23,16,10,.55);border:1px solid rgba(201,168,106,.65);color:#e8dcc0;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .35s,border-color .35s,transform .35s,opacity .4s}
+.doors .enter .enter-zh{font-size:13px;letter-spacing:.6em;text-indent:.6em;color:rgba(232,220,192,.75)}
+.doors .enter .enter-en{font-size:12px;letter-spacing:.34em;text-indent:.34em;text-transform:uppercase;white-space:nowrap}
+.doors .enter:hover,.doors .enter:focus-visible{background:rgba(201,168,106,.18);border-color:#c9a86a;transform:translateX(-50%) translateY(-2px);outline:none}
+.doors .enter:active{transform:translateX(-50%) translateY(0);background:rgba(201,168,106,.28)}
+.doors.opening .enter{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(10px)}
+@media(max-width:640px){.doors .enter{bottom:14%;padding:16px 34px 14px}}
 @media(max-width:640px){.door .ring{width:40px;height:40px;border-width:4px}.door.left .ring{right:16px}.door.right .ring{left:16px}}
 </style></head><body>
-<div class="doors" id="doors" aria-hidden="true"><div class="door left"><span class="ring"></span></div><div class="door right"><span class="ring"></span></div><div class="seam"></div><div class="plaque"><div class="zh">史家胡同</div><div class="en">Shijia Hutong Museum</div></div></div>
+<div class="doors" id="doors" role="dialog" aria-label="Shijia Hutong Museum entrance"><div class="door left"><span class="ring"></span></div><div class="door right"><span class="ring"></span></div><div class="seam"></div><div class="plaque"><div class="zh">史家胡同</div><div class="en">Shijia Hutong Museum</div></div><button type="button" class="enter" id="openMuseum" autofocus><span class="enter-zh">入馆</span><span class="enter-en">Open the Museum</span></button></div>
 <div class="veil" id="veil" aria-hidden="true"><div class="vp l"></div><div class="vp r"></div><div class="vlabel"><div class="zh" id="veilZh"></div><div class="en" id="veilEn"></div></div></div>
 <nav class="nav" aria-label="Museum sections"><a class="brand" href="#home">Shijia Hutong <span><b>史家胡同</b></span></a>
 <div class="nav-links"><a href="#place" data-nav="place">Place</a><a href="#timeline" data-nav="timeline">Timeline</a><a href="#neighbourhood" data-nav="neighbourhood">Neighbourhood</a><a href="#voices" data-nav="voices">Voices</a><a href="#objects" data-nav="objects">Objects</a><a href="#folk" data-nav="folk">Folk Stories</a><a href="#calls" data-nav="calls">Street Cries</a><a href="#street" data-nav="street">Today</a><a href="#visit" data-nav="visit">Visit</a></div></nav>
@@ -413,26 +418,25 @@ route();
 (function(){
   var doors=document.getElementById('doors');
   if(!doors) return;
+  var btn=document.getElementById('openMuseum');
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce||performance.now()>3300){doors.remove();return}
-  var finished=false,timers=[];
+  var opened=false;
   document.documentElement.style.overflow='hidden';
-  function cleanup(){
-    if(finished)return;finished=true;
-    timers.forEach(clearTimeout);
-    document.documentElement.style.overflow='';
-    doors.classList.add('done');
-    setTimeout(function(){doors.remove()},60);
-    window.removeEventListener('keydown',skip,true);
-    window.removeEventListener('wheel',skip,true);
-    window.removeEventListener('touchmove',skip,true);
+  if(btn){try{btn.focus({preventScroll:true})}catch(e){btn.focus()}}
+  function open(){
+    if(opened)return;opened=true;
+    doors.classList.add('opening');
+    window.removeEventListener('keydown',onKey,true);
+    setTimeout(function(){
+      document.documentElement.style.overflow='';
+      doors.remove();
+    },reduce?500:2350);
   }
-  function skip(){cleanup()}
-  doors.addEventListener('click',skip);
-  window.addEventListener('keydown',skip,true);
-  window.addEventListener('wheel',skip,{capture:true,passive:true});
-  window.addEventListener('touchmove',skip,{capture:true,passive:true});
-  timers.push(setTimeout(cleanup,3300));
+  function onKey(e){
+    if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){e.preventDefault();open()}
+  }
+  doors.addEventListener('click',open);
+  window.addEventListener('keydown',onKey,true);
 })();
 </script>
 </body></html>
